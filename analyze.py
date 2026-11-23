@@ -14,3 +14,7 @@ df = pd.DataFrame({"month": range(1, 13), "sales": rng.integers(800, 2000, 12)})
 if len(sys.argv) > 1:
     df = pd.read_csv(sys.argv[1])
 df.describe(include="all").to_csv(out / "summary.csv")
+print(df.sales.mean())
+plt.bar(df.month, df.sales)
+plt.axhline(df.sales.mean(), color="red")
+plt.plot(df.month, df.sales, color="black")
