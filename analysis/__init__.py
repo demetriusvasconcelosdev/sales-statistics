@@ -1,0 +1,1 @@
+"""Sales statistics analysis package."""
