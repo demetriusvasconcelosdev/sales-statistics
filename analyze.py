@@ -1,22 +1,18 @@
+import argparse
 from pathlib import Path
-import sys
-import numpy as np
-import pandas as pd
-import matplotlib
+from analysis.workflow import analyze
+from analysis.datasets import load
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+if __name__ == "__main__":
+    import matplotlib
 
-rng = np.random.default_rng(42)
-out = Path("output")
-out.mkdir(exist_ok=True)
-df = pd.DataFrame({"month": range(1, 13), "sales": rng.integers(800, 2000, 12)})
-if len(sys.argv) > 1:
-    df = pd.read_csv(sys.argv[1])
-df.describe(include="all").to_csv(out / "summary.csv")
-print(df.sales.mean())
-plt.bar(df.month, df.sales)
-plt.axhline(df.sales.mean(), color="red")
-plt.plot(df.month, df.sales, color="black")
-df.to_csv(out / "results.csv", index=False)
-plt.savefig(out / "chart.png", bbox_inches="tight")
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("csv", nargs="*")
+    parser.add_argument("--output", type=Path, default=Path("output"))
+    args = parser.parse_args()
+    if len(args.csv) not in (0, 1):
+        parser.error("Invalid number of input files")
+    analyze(*load(args.csv), out=args.output, plt=plt)
