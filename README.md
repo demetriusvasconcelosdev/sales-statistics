@@ -23,3 +23,15 @@ The CLI supplies input data, chart rendering and the output directory. The analy
 ## Verification
 
 Run `python -m unittest discover -s tests` and `python analyze.py` from the repository root.
+
+<!-- fluxo -->
+## Análise com dados de demonstração
+
+As barras representam as vendas mensais. A linha vermelha marca a média dos doze meses e facilita identificar os períodos acima e abaixo dela.
+
+Execute `python analyze.py` sem argumentos para usar a amostra incluída ou gerada pelo projeto. A execução produz `output/chart.png` e grava o resumo em `output/summary.csv`.
+
+**1. Vendas mensais e média do período**
+
+![Vendas mensais e média do período](docs/fluxo/1.png)
+<!-- /fluxo -->
